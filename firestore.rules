@@ -1,0 +1,572 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isSuperAdmin() {
+      return isVerifiedEmail() && request.auth.token.email == 'hiddenvirus3002@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function hasMembership() {
+      return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function belongsToInstitution(instId) {
+      return isSuperAdmin() || (hasMembership() && userDoc().data.institutionId == instId);
+    }
+
+    function isInstitutionAdmin(instId) {
+      return isSuperAdmin() || (
+        hasMembership() &&
+        userDoc().data.institutionId == instId &&
+        userDoc().data.role == 'school_admin'
+      );
+    }
+
+    function isInstitutionStaff(instId) {
+      return isSuperAdmin() || (
+        hasMembership() &&
+        userDoc().data.institutionId == instId &&
+        userDoc().data.role in ['school_admin', 'accountant', 'receptionist', 'teacher', 'staff']
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidPlatformSettings(d) {
+      return d.keys().hasAll(['extraStudentPriceMonthly', 'extraStudentPriceYearly', 'maintenanceMode', 'updatedAt']) &&
+        d.keys().hasOnly(['extraStudentPriceMonthly', 'extraStudentPriceYearly', 'maintenanceMode', 'announcement', 'platformUpiId', 'platformUpiName', 'supportWhatsapp', 'updatedAt']) &&
+        d.extraStudentPriceMonthly is number && d.extraStudentPriceMonthly >= 0 &&
+        d.extraStudentPriceYearly is number && d.extraStudentPriceYearly >= 0 &&
+        d.maintenanceMode is bool &&
+        (!('announcement' in d) || (d.announcement is string && d.announcement.size() <= 600)) &&
+        (!('platformUpiId' in d) || (d.platformUpiId is string && d.platformUpiId.size() <= 100)) &&
+        (!('platformUpiName' in d) || (d.platformUpiName is string && d.platformUpiName.size() <= 120)) &&
+        (!('supportWhatsapp' in d) || (d.supportWhatsapp is string && d.supportWhatsapp.size() <= 24)) &&
+        d.updatedAt == request.time;
+    }
+
+    function isValidUserMembership(d, userId) {
+      return d.keys().hasAll(['uid', 'role', 'institutionId', 'createdAt']) &&
+        d.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'institutionId', 'linkedStudentId', 'createdAt']) &&
+        d.uid is string && d.uid == userId && d.uid.size() <= 128 &&
+        d.role is string && d.role in ['school_admin', 'accountant', 'receptionist', 'teacher', 'student', 'parent', 'staff'] &&
+        isValidId(d.institutionId) &&
+        (!('email' in d) || (d.email is string && d.email.size() <= 160)) &&
+        (!('displayName' in d) || (d.displayName is string && d.displayName.size() <= 120)) &&
+        (!('linkedStudentId' in d) || (d.linkedStudentId is string && d.linkedStudentId.size() <= 128)) &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidInstitution(d) {
+      return d.keys().hasAll(['name', 'type', 'code', 'ownerUid', 'ownerName', 'email', 'status', 'planId', 'createdAt']) &&
+        d.keys().hasOnly(['name', 'type', 'code', 'ownerUid', 'ownerName', 'email', 'phone', 'address', 'academicYear', 'status', 'planId', 'studentLimit', 'extraStudents', 'upiId', 'bankName', 'accountHolder', 'accountNumber', 'ifscCode', 'whatsappNumber', 'paymentInstructions', 'createdAt', 'updatedAt']) &&
+        d.name is string && d.name.size() >= 2 && d.name.size() <= 140 &&
+        d.type is string && d.type in ['school', 'college', 'university', 'institute'] &&
+        d.code is string && d.code.size() >= 2 && d.code.size() <= 24 && d.code.matches('^[A-Z0-9\\-]+$') &&
+        d.ownerUid is string && d.ownerUid.size() <= 128 &&
+        d.ownerName is string && d.ownerName.size() <= 100 &&
+        d.email is string && d.email.size() <= 160 &&
+        d.status is string && d.status in ['active', 'trial', 'expired', 'suspended'] &&
+        d.planId is string && d.planId in ['trial', 'starter', 'growth', 'professional', 'institution', 'enterprise'] &&
+        (!('phone' in d) || (d.phone is string && d.phone.size() <= 24)) &&
+        (!('address' in d) || (d.address is string && d.address.size() <= 300)) &&
+        (!('academicYear' in d) || (d.academicYear is string && d.academicYear.size() <= 20)) &&
+        (!('studentLimit' in d) || (d.studentLimit is number && d.studentLimit >= 10)) &&
+        (!('extraStudents' in d) || (d.extraStudents is number && d.extraStudents >= 0)) &&
+        (!('upiId' in d) || (d.upiId is string && d.upiId.size() <= 100)) &&
+        (!('bankName' in d) || (d.bankName is string && d.bankName.size() <= 120)) &&
+        (!('accountHolder' in d) || (d.accountHolder is string && d.accountHolder.size() <= 120)) &&
+        (!('accountNumber' in d) || (d.accountNumber is string && d.accountNumber.size() <= 40)) &&
+        (!('ifscCode' in d) || (d.ifscCode is string && d.ifscCode.size() <= 20)) &&
+        (!('whatsappNumber' in d) || (d.whatsappNumber is string && d.whatsappNumber.size() <= 24)) &&
+        (!('paymentInstructions' in d) || (d.paymentInstructions is string && d.paymentInstructions.size() <= 500)) &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidStudent(d, instId) {
+      return d.keys().hasAll(['institutionId', 'admissionNo', 'fullName', 'className', 'section', 'guardianName', 'guardianPhone', 'status', 'createdAt']) &&
+        d.keys().hasOnly(['institutionId', 'admissionNo', 'rollNo', 'fullName', 'className', 'section', 'academicYear', 'guardianName', 'guardianPhone', 'address', 'status', 'createdAt']) &&
+        d.institutionId == instId &&
+        d.admissionNo is string && d.admissionNo.size() >= 1 && d.admissionNo.size() <= 40 &&
+        d.fullName is string && d.fullName.size() >= 2 && d.fullName.size() <= 120 &&
+        d.className is string && d.className.size() >= 1 && d.className.size() <= 40 &&
+        d.section is string && d.section.size() >= 1 && d.section.size() <= 20 &&
+        d.guardianName is string && d.guardianName.size() <= 120 &&
+        d.guardianPhone is string && d.guardianPhone.size() <= 24 &&
+        d.status is string && d.status in ['active', 'promoted', 'transferred', 'inactive'] &&
+        (!('rollNo' in d) || (d.rollNo is string && d.rollNo.size() <= 24)) &&
+        (!('academicYear' in d) || (d.academicYear is string && d.academicYear.size() <= 20)) &&
+        (!('address' in d) || (d.address is string && d.address.size() <= 300)) &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidTeacher(d, instId) {
+      return d.keys().hasAll(['institutionId', 'employeeId', 'fullName', 'status', 'createdAt']) &&
+        d.keys().hasOnly(['institutionId', 'employeeId', 'fullName', 'phone', 'department', 'assignedClasses', 'assignedSubjects', 'status', 'createdAt']) &&
+        d.institutionId == instId &&
+        d.employeeId is string && d.employeeId.size() <= 40 &&
+        d.fullName is string && d.fullName.size() >= 2 && d.fullName.size() <= 120 &&
+        d.status is string && d.status in ['active', 'on_leave', 'inactive'] &&
+        (!('phone' in d) || (d.phone is string && d.phone.size() <= 24)) &&
+        (!('department' in d) || (d.department is string && d.department.size() <= 80)) &&
+        (!('assignedClasses' in d) || (d.assignedClasses is list && d.assignedClasses.size() <= 20 && (d.assignedClasses.size() == 0 || d.assignedClasses[0] is string))) &&
+        (!('assignedSubjects' in d) || (d.assignedSubjects is list && d.assignedSubjects.size() <= 20 && (d.assignedSubjects.size() == 0 || d.assignedSubjects[0] is string))) &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidAttendance(d, instId) {
+      return d.keys().hasAll(['institutionId', 'studentId', 'className', 'date', 'status', 'markedBy', 'createdAt']) &&
+        d.keys().hasOnly(['institutionId', 'studentId', 'studentName', 'className', 'section', 'date', 'status', 'markedBy', 'createdAt']) &&
+        d.institutionId == instId &&
+        isValidId(d.studentId) &&
+        d.className is string && d.className.size() <= 40 &&
+        d.date is string && d.date.size() <= 16 &&
+        d.status is string && d.status in ['present', 'absent', 'late', 'half_day', 'leave'] &&
+        d.markedBy is string && d.markedBy.size() <= 128 &&
+        (!('studentName' in d) || (d.studentName is string && d.studentName.size() <= 120)) &&
+        (!('section' in d) || (d.section is string && d.section.size() <= 20)) &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidPayment(d, instId) {
+      return d.keys().hasAll(['institutionId', 'studentId', 'receiptNo', 'category', 'amount', 'mode', 'date', 'createdAt']) &&
+        d.keys().hasOnly(['institutionId', 'studentId', 'studentName', 'className', 'receiptNo', 'category', 'amount', 'discount', 'lateFee', 'mode', 'reference', 'date', 'createdAt']) &&
+        d.institutionId == instId &&
+        isValidId(d.studentId) &&
+        d.receiptNo is string && d.receiptNo.size() <= 40 &&
+        d.category is string && d.category in ['admission', 'tuition', 'transport', 'exam', 'other'] &&
+        d.amount is number && d.amount >= 0 &&
+        d.mode is string && d.mode in ['cash', 'upi', 'bank_transfer', 'cheque', 'refund'] &&
+        d.date is string && d.date.size() <= 16 &&
+        (!('studentName' in d) || (d.studentName is string && d.studentName.size() <= 120)) &&
+        (!('className' in d) || (d.className is string && d.className.size() <= 40)) &&
+        (!('discount' in d) || (d.discount is number && d.discount >= 0)) &&
+        (!('lateFee' in d) || (d.lateFee is number && d.lateFee >= 0)) &&
+        (!('reference' in d) || (d.reference is string && d.reference.size() <= 80)) &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidPaymentRequest(d) {
+      return d.keys().hasAll(['institutionId', 'institutionName', 'planId', 'cycle', 'amount', 'utrNumber', 'status', 'submittedBy', 'createdAt']) &&
+        d.keys().hasOnly(['institutionId', 'institutionName', 'planId', 'cycle', 'amount', 'extraStudents', 'utrNumber', 'proofName', 'status', 'submittedBy', 'reviewedBy', 'reviewNote', 'createdAt', 'updatedAt']) &&
+        isValidId(d.institutionId) &&
+        d.institutionName is string && d.institutionName.size() <= 140 &&
+        d.planId is string && d.planId in ['starter', 'growth', 'professional', 'institution', 'enterprise'] &&
+        d.cycle is string && d.cycle in ['monthly', 'yearly'] &&
+        d.amount is number && d.amount > 0 &&
+        d.utrNumber is string && d.utrNumber.size() >= 6 && d.utrNumber.size() <= 64 &&
+        d.status is string && d.status in ['pending_verification', 'approved', 'rejected'] &&
+        d.submittedBy is string && d.submittedBy.size() <= 128 &&
+        (!('extraStudents' in d) || (d.extraStudents is number && d.extraStudents >= 0)) &&
+        (!('proofName' in d) || (d.proofName is string && d.proofName.size() <= 200)) &&
+        (!('reviewedBy' in d) || (d.reviewedBy is string && d.reviewedBy.size() <= 160)) &&
+        (!('reviewNote' in d) || (d.reviewNote is string && d.reviewNote.size() <= 300)) &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidExamMark(d, instId) {
+      return d.keys().hasAll(['institutionId', 'examId', 'studentId', 'subject', 'maxMarks', 'obtainedMarks', 'createdAt']) &&
+        d.keys().hasOnly(['institutionId', 'examId', 'examTitle', 'studentId', 'studentName', 'className', 'subject', 'maxMarks', 'obtainedMarks', 'createdAt']) &&
+        d.institutionId == instId &&
+        d.examId is string && d.examId.size() <= 80 &&
+        isValidId(d.studentId) &&
+        d.subject is string && d.subject.size() <= 80 &&
+        d.maxMarks is number && d.maxMarks > 0 && d.maxMarks <= 1000 &&
+        d.obtainedMarks is number && d.obtainedMarks >= 0 && d.obtainedMarks <= d.maxMarks &&
+        (!('examTitle' in d) || (d.examTitle is string && d.examTitle.size() <= 120)) &&
+        (!('studentName' in d) || (d.studentName is string && d.studentName.size() <= 120)) &&
+        (!('className' in d) || (d.className is string && d.className.size() <= 40)) &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidCommunication(d, instId) {
+      return d.keys().hasAll(['institutionId', 'kind', 'title', 'body', 'createdBy', 'createdAt']) &&
+        d.keys().hasOnly(['institutionId', 'kind', 'title', 'body', 'className', 'section', 'subject', 'dueDate', 'createdBy', 'createdAt']) &&
+        d.institutionId == instId &&
+        d.kind is string && d.kind in ['homework', 'notice', 'exam', 'holiday', 'fee_reminder', 'emergency'] &&
+        d.title is string && d.title.size() >= 2 && d.title.size() <= 160 &&
+        d.body is string && d.body.size() >= 2 && d.body.size() <= 1500 &&
+        d.createdBy is string && d.createdBy.size() <= 128 &&
+        (!('className' in d) || (d.className is string && d.className.size() <= 40)) &&
+        (!('section' in d) || (d.section is string && d.section.size() <= 20)) &&
+        (!('subject' in d) || (d.subject is string && d.subject.size() <= 80)) &&
+        (!('dueDate' in d) || (d.dueDate is string && d.dueDate.size() <= 20)) &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidSupportTicket(d) {
+      return d.keys().hasAll(['institutionId', 'subject', 'category', 'message', 'status', 'createdBy', 'createdAt']) &&
+        d.keys().hasOnly(['institutionId', 'institutionName', 'subject', 'category', 'message', 'status', 'createdBy', 'createdAt']) &&
+        isValidId(d.institutionId) &&
+        d.subject is string && d.subject.size() >= 2 && d.subject.size() <= 160 &&
+        d.category is string && d.category in ['billing', 'technical', 'attendance', 'fees', 'exams', 'onboarding', 'other'] &&
+        d.message is string && d.message.size() >= 2 && d.message.size() <= 1500 &&
+        d.status is string && d.status in ['open', 'in_progress', 'resolved'] &&
+        d.createdBy is string && d.createdBy.size() <= 128 &&
+        (!('institutionName' in d) || (d.institutionName is string && d.institutionName.size() <= 140)) &&
+        d.createdAt is timestamp;
+    }
+
+    function isValidAuditLog(d) {
+      return d.keys().hasAll(['actorUid', 'action', 'summary', 'createdAt']) &&
+        d.keys().hasOnly(['institutionId', 'actorUid', 'action', 'summary', 'createdAt']) &&
+        d.actorUid == request.auth.uid &&
+        d.action is string && d.action.size() <= 120 &&
+        d.summary is string && d.summary.size() <= 500 &&
+        (!('institutionId' in d) || isValidId(d.institutionId)) &&
+        d.createdAt == request.time;
+    }
+
+    // --- Collection Rules ---
+
+    // Startup connection check document
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Global platform settings (authenticated read; write strictly Super Admin)
+    match /platform_settings/{settingId} {
+      allow get: if isValidId(settingId) && isSignedIn();
+      allow create, update: if isValidId(settingId) && isSuperAdmin() && isValidPlatformSettings(incoming());
+      allow delete: if false;
+    }
+
+    // User role memberships (no self-escalation to super_admin)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isSuperAdmin() || (isSignedIn() && request.auth.uid == userId));
+      allow list: if isSuperAdmin();
+      allow create: if isValidId(userId) && isVerifiedEmail() && isValidUserMembership(incoming(), userId) && (
+        isSuperAdmin() || (request.auth.uid == userId && incoming().role == 'school_admin')
+      );
+      allow update: if isValidId(userId) && isSuperAdmin() && isValidUserMembership(incoming(), userId);
+      allow delete: if isValidId(userId) && isSuperAdmin();
+    }
+
+    // Multi-tenant institutions
+    match /institutions/{institutionId} {
+      allow get: if isValidId(institutionId) && belongsToInstitution(institutionId);
+      allow list: if isSuperAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isValidId(institutionId) && isVerifiedEmail() && isValidInstitution(incoming()) && (
+        isSuperAdmin() || (
+          incoming().ownerUid == request.auth.uid &&
+          incoming().status == 'trial' &&
+          incoming().planId == 'trial' &&
+          incoming().createdAt == request.time
+        )
+      );
+      allow update: if isValidId(institutionId) && isValidInstitution(incoming()) && (
+        isSuperAdmin() || (
+          isInstitutionAdmin(institutionId) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().status == existing().status &&
+          incoming().planId == existing().planId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'type', 'phone', 'address', 'academicYear', 'upiId', 'bankName', 'accountHolder', 'accountNumber', 'ifscCode', 'whatsappNumber', 'paymentInstructions', 'updatedAt'])
+        )
+      );
+      allow delete: if isValidId(institutionId) && isSuperAdmin();
+
+      // Students subcollection
+      match /students/{studentId} {
+        allow get: if isValidId(institutionId) && isValidId(studentId) && belongsToInstitution(institutionId);
+        allow list: if belongsToInstitution(institutionId);
+        allow create: if isValidId(institutionId) && isValidId(studentId) && isInstitutionStaff(institutionId) && isValidStudent(incoming(), institutionId) && incoming().createdAt == request.time;
+        allow update: if isValidId(institutionId) && isValidId(studentId) && isInstitutionStaff(institutionId) && isValidStudent(incoming(), institutionId) && incoming().institutionId == existing().institutionId && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(institutionId) && isValidId(studentId) && isInstitutionAdmin(institutionId);
+      }
+
+      // Teachers subcollection
+      match /teachers/{teacherId} {
+        allow get: if isValidId(institutionId) && isValidId(teacherId) && isInstitutionStaff(institutionId);
+        allow list: if isInstitutionStaff(institutionId);
+        allow create: if isValidId(institutionId) && isValidId(teacherId) && isInstitutionAdmin(institutionId) && isValidTeacher(incoming(), institutionId) && incoming().createdAt == request.time;
+        allow update: if isValidId(institutionId) && isValidId(teacherId) && isInstitutionAdmin(institutionId) && isValidTeacher(incoming(), institutionId) && incoming().institutionId == existing().institutionId && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(institutionId) && isValidId(teacherId) && isInstitutionAdmin(institutionId);
+      }
+
+      // Attendance subcollection
+      match /attendance/{recordId} {
+        allow get: if isValidId(institutionId) && isValidId(recordId) && belongsToInstitution(institutionId);
+        allow list: if belongsToInstitution(institutionId);
+        allow create: if isValidId(institutionId) && isValidId(recordId) && isInstitutionStaff(institutionId) && isValidAttendance(incoming(), institutionId) && incoming().createdAt == request.time;
+        allow update: if isValidId(institutionId) && isValidId(recordId) && isInstitutionStaff(institutionId) && isValidAttendance(incoming(), institutionId) && incoming().institutionId == existing().institutionId && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(institutionId) && isValidId(recordId) && isInstitutionAdmin(institutionId);
+      }
+
+      // Fee payments subcollection
+      match /payments/{paymentId} {
+        allow get: if isValidId(institutionId) && isValidId(paymentId) && belongsToInstitution(institutionId);
+        allow list: if belongsToInstitution(institutionId);
+        allow create: if isValidId(institutionId) && isValidId(paymentId) && (isSuperAdmin() || (hasMembership() && userDoc().data.institutionId == institutionId && userDoc().data.role in ['school_admin', 'accountant'])) && isValidPayment(incoming(), institutionId) && incoming().createdAt == request.time;
+        allow update: if isValidId(institutionId) && isValidId(paymentId) && isInstitutionAdmin(institutionId) && isValidPayment(incoming(), institutionId) && incoming().institutionId == existing().institutionId && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(institutionId) && isValidId(paymentId) && isSuperAdmin();
+      }
+
+      // Exam marks subcollection
+      match /marks/{markId} {
+        allow get: if isValidId(institutionId) && isValidId(markId) && belongsToInstitution(institutionId);
+        allow list: if belongsToInstitution(institutionId);
+        allow create: if isValidId(institutionId) && isValidId(markId) && isInstitutionStaff(institutionId) && isValidExamMark(incoming(), institutionId) && incoming().createdAt == request.time;
+        allow update: if isValidId(institutionId) && isValidId(markId) && isInstitutionStaff(institutionId) && isValidExamMark(incoming(), institutionId) && incoming().institutionId == existing().institutionId && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(institutionId) && isValidId(markId) && isInstitutionAdmin(institutionId);
+      }
+
+      // Homework & notices subcollection
+      match /communications/{docId} {
+        allow get: if isValidId(institutionId) && isValidId(docId) && belongsToInstitution(institutionId);
+        allow list: if belongsToInstitution(institutionId);
+        allow create: if isValidId(institutionId) && isValidId(docId) && isInstitutionStaff(institutionId) && isValidCommunication(incoming(), institutionId) && incoming().createdAt == request.time;
+        allow update: if isValidId(institutionId) && isValidId(docId) && isInstitutionStaff(institutionId) && isValidCommunication(incoming(), institutionId) && incoming().institutionId == existing().institutionId && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(institutionId) && isValidId(docId) && isInstitutionAdmin(institutionId);
+      }
+
+      // Business settings (banking & sensitive credentials restricted to school_admin/super_admin)
+      match /business_settings/{docId} {
+        allow get, list: if isValidId(institutionId) && isInstitutionAdmin(institutionId);
+        allow create, update: if isValidId(institutionId) && isValidId(docId) && isInstitutionAdmin(institutionId);
+        allow delete: if isValidId(institutionId) && isSuperAdmin();
+      }
+
+      // Customizable PDF templates (15 document types)
+      match /pdf_templates/{tplId} {
+        allow get, list: if isValidId(institutionId) && belongsToInstitution(institutionId);
+        allow create, update: if isValidId(institutionId) && isValidId(tplId) && isInstitutionStaff(institutionId);
+        allow delete: if isValidId(institutionId) && isValidId(tplId) && isInstitutionAdmin(institutionId);
+      }
+
+      // Curriculum & lesson planning
+      match /curriculum/{itemId} {
+        allow get, list: if isValidId(institutionId) && belongsToInstitution(institutionId);
+        allow create, update: if isValidId(institutionId) && isValidId(itemId) && isInstitutionStaff(institutionId);
+        allow delete: if isValidId(institutionId) && isValidId(itemId) && isInstitutionAdmin(institutionId);
+      }
+
+      // Question bank & automated assessments
+      match /question_bank/{qId} {
+        allow get, list: if isValidId(institutionId) && isInstitutionStaff(institutionId);
+        allow create, update: if isValidId(institutionId) && isValidId(qId) && isInstitutionStaff(institutionId);
+        allow delete: if isValidId(institutionId) && isValidId(qId) && isInstitutionAdmin(institutionId);
+      }
+
+      // Student digital portfolios
+      match /portfolio/{entryId} {
+        allow get, list: if isValidId(institutionId) && belongsToInstitution(institutionId);
+        allow create, update: if isValidId(institutionId) && isValidId(entryId) && isInstitutionStaff(institutionId);
+        allow delete: if isValidId(institutionId) && isValidId(entryId) && isInstitutionAdmin(institutionId);
+      }
+
+      // Parent-teacher communication threads
+      match /comm_threads/{threadId} {
+        allow get, list: if isValidId(institutionId) && belongsToInstitution(institutionId);
+        allow create, update: if isValidId(institutionId) && isValidId(threadId) && belongsToInstitution(institutionId);
+        allow delete: if isValidId(institutionId) && isValidId(threadId) && isInstitutionAdmin(institutionId);
+      }
+
+      // Behavior & wellbeing (restricted counseling records readable/writable strictly by admin/super_admin)
+      match /behavior/{recordId} {
+        allow get, list: if isValidId(institutionId) && (
+          isInstitutionAdmin(institutionId) ||
+          (isInstitutionStaff(institutionId) && resource.data.restricted == false)
+        );
+        allow create, update: if isValidId(institutionId) && isValidId(recordId) && (
+          isInstitutionAdmin(institutionId) ||
+          (isInstitutionStaff(institutionId) && incoming().restricted == false)
+        );
+        allow delete: if isValidId(institutionId) && isValidId(recordId) && isInstitutionAdmin(institutionId);
+      }
+
+      // Smart class operations (substitutions, rooms, events)
+      match /operations/{opId} {
+        allow get, list: if isValidId(institutionId) && belongsToInstitution(institutionId);
+        allow create, update: if isValidId(institutionId) && isValidId(opId) && isInstitutionStaff(institutionId);
+        allow delete: if isValidId(institutionId) && isValidId(opId) && isInstitutionAdmin(institutionId);
+      }
+
+      // Accreditation & compliance vault
+      match /compliance/{itemId} {
+        allow get, list: if isValidId(institutionId) && isInstitutionStaff(institutionId);
+        allow create, update, delete: if isValidId(institutionId) && isValidId(itemId) && isInstitutionAdmin(institutionId);
+      }
+    }
+
+    // Manual UPI payment verification requests (NEVER auto-activated by client)
+    match /payment_requests/{requestId} {
+      allow get: if isValidId(requestId) && (isSuperAdmin() || (isSignedIn() && existing().submittedBy == request.auth.uid));
+      allow list: if isSuperAdmin() || (isSignedIn() && resource.data.submittedBy == request.auth.uid);
+      allow create: if isValidId(requestId) && isVerifiedEmail() && isValidPaymentRequest(incoming()) &&
+        incoming().submittedBy == request.auth.uid &&
+        incoming().status == 'pending_verification' &&
+        incoming().createdAt == request.time &&
+        belongsToInstitution(incoming().institutionId);
+      allow update: if isValidId(requestId) && isSuperAdmin() && isValidPaymentRequest(incoming()) &&
+        incoming().institutionId == existing().institutionId &&
+        incoming().submittedBy == existing().submittedBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewedBy', 'reviewNote', 'updatedAt']);
+      allow delete: if isValidId(requestId) && isSuperAdmin();
+    }
+
+    // IONE Support tickets (tenant-isolated; internal_notes strictly Super Admin only)
+    match /support_tickets/{ticketId} {
+      allow get: if isValidId(ticketId) && (isSuperAdmin() || (isSignedIn() && (existing().createdBy == request.auth.uid || belongsToInstitution(existing().institutionId))));
+      allow list: if isSuperAdmin() || (isSignedIn() && resource.data.createdBy == request.auth.uid);
+      allow create: if isValidId(ticketId) && isSignedIn() && incoming().createdBy == request.auth.uid && incoming().status == 'open' && (isSuperAdmin() || !('internalNotes' in incoming()));
+      allow update: if isValidId(ticketId) && (
+        isSuperAdmin() || (
+          isSignedIn() &&
+          existing().createdBy == request.auth.uid &&
+          incoming().institutionId == existing().institutionId &&
+          incoming().createdBy == existing().createdBy &&
+          !('internalNotes' in incoming()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['messages', 'attachments', 'timeline', 'status', 'rating', 'updatedAt']) &&
+          incoming().status in ['open', 'in_progress', 'waiting_for_customer', 'resolved']
+        )
+      );
+      allow delete: if isValidId(ticketId) && isSuperAdmin();
+
+      // Private internal agent notes — NEVER readable or writable by customers
+      match /internal_notes/{noteId} {
+        allow get, list, create, update, delete: if isSuperAdmin();
+      }
+    }
+
+    // Help Center articles (publicly readable when published; CRUD strictly Super Admin)
+    match /help_articles/{articleId} {
+      allow get, list: if isSuperAdmin() || resource.data.published == true;
+      allow create, update, delete: if isValidId(articleId) && isSuperAdmin();
+    }
+
+    // Support SLA settings & agent directory (strictly Super Admin write)
+    match /support_settings/{settingId} {
+      allow get: if isSignedIn();
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    // =====================================================================
+    // ENTERPRISE SUBSCRIPTION & BILLING COLLECTIONS
+    // =====================================================================
+    match /subscription_plans/{planId} {
+      allow get, list: if isSuperAdmin() || resource.data.published == true;
+      allow create, update, delete: if isValidId(planId) && isSuperAdmin();
+    }
+
+    match /plan_features/{featureId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /plan_entitlements/{entitlementId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /subscriptions/{subId} {
+      allow get: if isSuperAdmin() || isInstitutionAdmin(resource.data.institutionId);
+      allow list: if isSuperAdmin() || (isSignedIn() && resource.data.institutionId == userDoc().data.institutionId && userDoc().data.role == 'school_admin');
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /subscription_history/{histId} {
+      allow get, list: if isSuperAdmin() || isInstitutionAdmin(resource.data.institutionId);
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /subscription_addons/{addonId} {
+      allow get, list: if isSuperAdmin() || resource.data.active == true;
+      allow create, update, delete: if isValidId(addonId) && isSuperAdmin();
+    }
+
+    match /subscription_orders/{orderId} {
+      allow get, list: if isSuperAdmin() || isInstitutionAdmin(resource.data.institutionId);
+      allow create: if isVerifiedEmail() && isInstitutionAdmin(incoming().institutionId) && incoming().status in ['created', 'pending_verification'];
+      allow update, delete: if isSuperAdmin();
+    }
+
+    match /payment_transactions/{txnId} {
+      allow get, list: if isSuperAdmin() || isInstitutionAdmin(resource.data.institutionId);
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /payment_verification_requests/{reqId} {
+      allow get, list: if isSuperAdmin() || isInstitutionAdmin(resource.data.institutionId);
+      allow create: if isVerifiedEmail() && isInstitutionAdmin(incoming().institutionId) && incoming().status == 'pending_verification';
+      allow update, delete: if isSuperAdmin();
+    }
+
+    match /invoices/{invoiceId} {
+      allow get, list: if isSuperAdmin() || isInstitutionAdmin(resource.data.institutionId);
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /coupons/{couponId} {
+      allow get, list: if isSuperAdmin();
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /coupon_redemptions/{redId} {
+      allow get, list: if isSuperAdmin() || isInstitutionAdmin(resource.data.institutionId);
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /trial_history/{trialId} {
+      allow get, list: if isSuperAdmin() || isInstitutionAdmin(resource.data.institutionId);
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /subscription_notifications/{notifId} {
+      allow get, list: if isSuperAdmin() || isInstitutionAdmin(resource.data.institutionId);
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /renewal_records/{renId} {
+      allow get, list: if isSuperAdmin() || isInstitutionAdmin(resource.data.institutionId);
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /refund_records/{refId} {
+      allow get, list: if isSuperAdmin() || isInstitutionAdmin(resource.data.institutionId);
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /subscription_audit_logs/{logId} {
+      allow get, list: if isSuperAdmin();
+      allow create: if isSuperAdmin() && incoming().actorUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Append-only audit logs (strictly Super Admin read)
+    match /audit_logs/{logId} {
+      allow get, list: if isSuperAdmin();
+      allow create: if isValidId(logId) && isSignedIn() && isValidAuditLog(incoming());
+      allow update, delete: if false;
+    }
+  }
+}

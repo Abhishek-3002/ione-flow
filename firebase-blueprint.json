@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "Institution": {
+      "title": "Institution",
+      "description": "Multi-tenant school or college workspace record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "type": { "type": "string", "enum": ["school", "college", "university", "institute"] },
+        "code": { "type": "string", "minLength": 2, "maxLength": 24, "pattern": "^[A-Z0-9\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "address": { "type": "string", "maxLength": 300 },
+        "academicYear": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["active", "trial", "expired", "suspended"] },
+        "planId": { "type": "string", "enum": ["trial", "starter", "growth", "professional", "institution", "enterprise"] },
+        "studentLimit": { "type": "number" },
+        "extraStudents": { "type": "number" },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "bankName": { "type": "string", "maxLength": 120 },
+        "accountHolder": { "type": "string", "maxLength": 120 },
+        "accountNumber": { "type": "string", "maxLength": 40 },
+        "ifscCode": { "type": "string", "maxLength": 20 },
+        "whatsappNumber": { "type": "string", "maxLength": 24 },
+        "paymentInstructions": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "type", "code", "ownerUid", "ownerName", "email", "status", "planId", "createdAt"]
+    },
+    "UserMembership": {
+      "title": "UserMembership",
+      "description": "Tenant-bound user role record separating identity from editable profile metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["school_admin", "accountant", "receptionist", "teacher", "student", "parent", "staff"] },
+        "institutionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "linkedStudentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "institutionId", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student record scoped to one institution.",
+      "type": "object",
+      "properties": {
+        "institutionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "admissionNo": { "type": "string", "maxLength": 40 },
+        "rollNo": { "type": "string", "maxLength": 24 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 20 },
+        "academicYear": { "type": "string", "maxLength": 20 },
+        "guardianName": { "type": "string", "maxLength": 120 },
+        "guardianPhone": { "type": "string", "maxLength": 24 },
+        "address": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["active", "promoted", "transferred", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["institutionId", "admissionNo", "fullName", "className", "section", "guardianName", "guardianPhone", "status", "createdAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Teaching staff record with employee ID and assigned classes/subjects.",
+      "type": "object",
+      "properties": {
+        "institutionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeId": { "type": "string", "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "department": { "type": "string", "maxLength": 80 },
+        "assignedClasses": { "type": "array" },
+        "assignedSubjects": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "on_leave", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["institutionId", "employeeId", "fullName", "status", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily student attendance entry.",
+      "type": "object",
+      "properties": {
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 20 },
+        "date": { "type": "string", "maxLength": 16 },
+        "status": { "type": "string", "enum": ["present", "absent", "late", "half_day", "leave"] },
+        "markedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["institutionId", "studentId", "className", "date", "status", "markedBy", "createdAt"]
+    },
+    "FeePayment": {
+      "title": "FeePayment",
+      "description": "Fee payment transaction record scoped to an institution.",
+      "type": "object",
+      "properties": {
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 40 },
+        "receiptNo": { "type": "string", "maxLength": 40 },
+        "category": { "type": "string", "enum": ["admission", "tuition", "transport", "exam", "other"] },
+        "amount": { "type": "number" },
+        "discount": { "type": "number" },
+        "lateFee": { "type": "number" },
+        "mode": { "type": "string", "enum": ["cash", "upi", "bank_transfer", "cheque", "refund"] },
+        "reference": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["institutionId", "studentId", "receiptNo", "category", "amount", "mode", "date", "createdAt"]
+    },
+    "PaymentRequest": {
+      "title": "PaymentRequest",
+      "description": "Manual UPI subscription payment verification request.",
+      "type": "object",
+      "properties": {
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "institutionName": { "type": "string", "maxLength": 140 },
+        "planId": { "type": "string", "enum": ["starter", "growth", "professional", "institution", "enterprise"] },
+        "cycle": { "type": "string", "enum": ["monthly", "yearly"] },
+        "amount": { "type": "number" },
+        "extraStudents": { "type": "number" },
+        "utrNumber": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "proofName": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["pending_verification", "approved", "rejected"] },
+        "submittedBy": { "type": "string", "maxLength": 128 },
+        "reviewedBy": { "type": "string", "maxLength": 160 },
+        "reviewNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["institutionId", "institutionName", "planId", "cycle", "amount", "utrNumber", "status", "submittedBy", "createdAt"]
+    },
+    "ExamMark": {
+      "title": "ExamMark",
+      "description": "Student subject mark record for examinations.",
+      "type": "object",
+      "properties": {
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "examId": { "type": "string", "maxLength": 80 },
+        "examTitle": { "type": "string", "maxLength": 120 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "maxMarks": { "type": "number" },
+        "obtainedMarks": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["institutionId", "examId", "studentId", "subject", "maxMarks", "obtainedMarks", "createdAt"]
+    },
+    "HomeworkNotice": {
+      "title": "HomeworkNotice",
+      "description": "Homework assignment or institution notice scoped to tenant.",
+      "type": "object",
+      "properties": {
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["homework", "notice", "exam", "holiday", "fee_reminder", "emergency"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 1500 },
+        "className": { "type": "string", "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 20 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["institutionId", "kind", "title", "body", "createdBy", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "IONE Support ticket linked to institution and user.",
+      "type": "object",
+      "properties": {
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "institutionName": { "type": "string", "maxLength": 140 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["billing", "technical", "attendance", "fees", "exams", "onboarding", "other"] },
+        "message": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["institutionId", "subject", "category", "message", "status", "createdBy", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform configuration controlled solely by Super Admin.",
+      "type": "object",
+      "properties": {
+        "extraStudentPriceMonthly": { "type": "number" },
+        "extraStudentPriceYearly": { "type": "number" },
+        "maintenanceMode": { "type": "boolean" },
+        "announcement": { "type": "string", "maxLength": 600 },
+        "platformUpiId": { "type": "string", "maxLength": 100 },
+        "platformUpiName": { "type": "string", "maxLength": 120 },
+        "supportWhatsapp": { "type": "string", "maxLength": 24 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["extraStudentPriceMonthly", "extraStudentPriceYearly", "maintenanceMode", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and administrative action log.",
+      "type": "object",
+      "properties": {
+        "institutionId": { "type": "string", "maxLength": 128 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "action", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Global configuration owned exclusively by Super Admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserMembership" },
+      "description": "User-to-institution role mapping for tenant isolation."
+    },
+    "/institutions/{institutionId}": {
+      "schema": { "$ref": "#/entities/Institution" },
+      "description": "Tenant workspaces isolated per school or college."
+    },
+    "/institutions/{institutionId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Institution-scoped student records."
+    },
+    "/institutions/{institutionId}/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Institution-scoped teacher records."
+    },
+    "/institutions/{institutionId}/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Institution-scoped student attendance logs."
+    },
+    "/institutions/{institutionId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/FeePayment" },
+      "description": "Institution-scoped fee payments and receipts."
+    },
+    "/institutions/{institutionId}/marks/{markId}": {
+      "schema": { "$ref": "#/entities/ExamMark" },
+      "description": "Institution-scoped examination marks."
+    },
+    "/institutions/{institutionId}/communications/{docId}": {
+      "schema": { "$ref": "#/entities/HomeworkNotice" },
+      "description": "Institution-scoped homework assignments and notices."
+    },
+    "/payment_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/PaymentRequest" },
+      "description": "Manual UPI subscription verification queue."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support tickets linked to tenant and submitter."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Platform audit logs readable strictly by Super Admin."
+    }
+  }
+}

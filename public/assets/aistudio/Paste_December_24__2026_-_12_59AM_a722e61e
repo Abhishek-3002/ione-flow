@@ -1,0 +1,2099 @@
+# IONEFlow — COMPLETE MASTER DEVELOPMENT PROMPT
+## Integrated One Network for Enterprises
+
+Build a complete, advanced, production-ready Education ERP SaaS platform named **IONEFlow**.
+
+**Full Brand Name:** IONE — Integrated One Network for Enterprises  
+**Product Name:** IONEFlow  
+**Product Category:** School, College & Coaching Center Management ERP  
+**Platform:** Web + Android + Windows Desktop  
+**Business Model:** Multi-tenant SaaS  
+**Primary Market:** India  
+**Currency:** INR (₹)  
+**Languages:** English and Hindi, with multilingual architecture.
+
+IMPORTANT: This is an Education ERP product, NOT the IONE corporate website.
+
+The system must be a complete education management ecosystem with academic management, admissions, attendance, fees, billing, POS, inventory, accounting, HR, payroll, transport, communication, AI, analytics, student and parent portals.
+
+Build real functionality, real database operations, secure authorization and fully connected modules. Do not create a static UI prototype.
+
+---
+
+# 1. CORE PRODUCT VISION
+
+IONEFlow must support three institution types:
+
+1. School Management System
+2. College Management System
+3. Coaching Center Management System
+
+All three must work under one IONEFlow platform, but each institution type must have its own relevant modules, dashboard, terminology, settings and workflows.
+
+During institution registration, ask the institution to select:
+
+- School
+- College
+- Coaching Center
+
+After selection, configure the institution dashboard and modules accordingly.
+
+Allow institutions to enable additional modules later through settings or subscription entitlements.
+
+### Institution Types
+
+**A. School**
+- Nursery to Class 12.
+- CBSE, ICSE, State Board and configurable boards.
+- Classes, sections, subjects, houses and academic sessions.
+- Student, parent, teacher and staff management.
+
+**B. College**
+- Undergraduate and postgraduate courses.
+- Departments, faculties and semesters.
+- Credits, internal assessment and university examinations.
+- Faculty, student, hostel, library and placement management.
+
+**C. Coaching Center**
+- Competitive exam preparation.
+- Courses and batches.
+- Demo classes and enquiries.
+- Faculty and student management.
+- Test series and performance analysis.
+- Batch scheduling and study material.
+
+---
+
+# 2. BRANDING AND DESIGN SYSTEM
+
+Create a premium, professional, modern education SaaS interface.
+
+### Brand identity
+- Brand: IONE
+- Product: IONEFlow
+- Full form: Integrated One Network for Enterprises
+
+### Main colors
+- Primary: Navy Blue.
+- Secondary: Teal.
+- Background: Pure White.
+- Text: Dark Navy / Charcoal.
+
+### Semantic colors
+- Green: Present, Paid, Success, Active.
+- Red: Absent, Failed, Error, Overdue.
+- Orange: Pending, Warning, Awaiting Approval.
+- Blue: Information and Actions.
+- Purple: Student and Parent highlights.
+- Yellow: Reminders and Attention Required.
+
+Do not use a plain black design or excessive purple/lavender.
+
+### UI requirements
+- Light theme as default.
+- Dark theme option.
+- Responsive layouts.
+- Professional dashboards.
+- Clean sidebar navigation.
+- Reusable components.
+- Accessible typography.
+- Clear icons and status indicators.
+- Mobile-friendly layouts.
+- Charts, tables, cards and filters.
+- Global search.
+- Notifications.
+- Loading, empty, success and error states.
+
+Create a consistent design system across every module.
+
+---
+
+# 3. MULTI-TENANT ARCHITECTURE
+
+IONEFlow must be a multi-tenant SaaS platform.
+
+Each institution must have its own isolated environment.
+
+### Institution onboarding
+- Institution name.
+- Institution type.
+- Legal name.
+- Logo.
+- Address.
+- Contact details.
+- Email.
+- Academic board or university.
+- Academic session.
+- Time zone.
+- Currency.
+- GST details, where applicable.
+- Branch configuration.
+- Institution admin account.
+
+### Tenant isolation
+- Separate institution data.
+- Separate students.
+- Separate teachers and staff.
+- Separate financial records.
+- Separate fees.
+- Separate subscriptions.
+- Separate reports.
+- Separate files and documents.
+- Separate settings.
+
+A school must never access another institution's private data.
+
+Support multiple branches and campuses under a single institution group.
+
+Provide a central group dashboard with branch-wise reports.
+
+---
+
+# 4. USER ROLES AND PERMISSIONS
+
+Create role-based access control.
+
+### Platform-level roles
+1. Super Admin.
+2. Platform Support Admin.
+3. Platform Finance Manager.
+4. Platform Technical Admin.
+5. Platform Analyst.
+
+### Institution-level roles
+1. Institution Owner.
+2. Director.
+3. Principal.
+4. Vice Principal.
+5. Institution Admin.
+6. Teacher.
+7. Accountant.
+8. Receptionist.
+9. HR Manager.
+10. Librarian.
+11. Store Manager.
+12. Transport Manager.
+13. Hostel Warden.
+14. Student.
+15. Parent.
+16. Other Staff.
+
+Every role must have configurable permissions.
+
+Allow institution owners to create custom roles.
+
+### Permission controls
+- View.
+- Create.
+- Edit.
+- Delete.
+- Approve.
+- Export.
+- Print.
+- Manage.
+- Financial access.
+- Sensitive data access.
+
+Enforce permissions on the backend and database, not only the frontend.
+
+---
+
+# 5. SUPER ADMIN PANEL
+
+The designated primary Super Admin email is:
+
+**hiddenvirus3002@gmail.com**
+
+This account must have full platform-wide control.
+
+### Super Admin dashboard
+Display real data:
+
+- Total institutions.
+- Schools.
+- Colleges.
+- Coaching centers.
+- Total students.
+- Total teachers.
+- Total staff.
+- Active subscriptions.
+- Expired subscriptions.
+- Trial institutions.
+- Pending payments.
+- Verified payments.
+- Platform revenue.
+- Support tickets.
+- Active users.
+- System health.
+
+### Super Admin modules
+1. Platform Dashboard.
+2. Institution Management.
+3. Customer Management.
+4. School Management.
+5. College Management.
+6. Coaching Management.
+7. Subscription Management.
+8. Plan Builder.
+9. Payment Verification.
+10. Invoices.
+11. Refunds.
+12. Platform Revenue.
+13. Support Tickets.
+14. Staff and Admin Management.
+15. Feature Management.
+16. Add-on Management.
+17. Platform Announcements.
+18. System Settings.
+19. Security.
+20. Audit Logs.
+21. Database Monitoring.
+22. Backup Management.
+23. System Health.
+24. Platform Analytics.
+
+### Institution management
+Super Admin can:
+- View institutions.
+- Approve registrations.
+- Activate or suspend institutions.
+- Change subscription plans.
+- Manage limits.
+- View usage.
+- View payment history.
+- Manage trial periods.
+- Manage feature access.
+- View institution support tickets.
+
+### Super Admin security
+- Server-side authorization.
+- Secure Super Admin provisioning.
+- Prevent role escalation.
+- MFA support.
+- Session management.
+- Audit logging.
+- Re-authentication for sensitive operations.
+
+Never allow users to assign themselves Super Admin permissions.
+
+The primary Super Admin email must be protected in backend authorization rules.
+
+---
+
+# 6. SCHOOL MANAGEMENT MODULES
+
+Build a comprehensive School ERP.
+
+## A. Admission Management
+- Admission enquiries.
+- Lead management.
+- Enquiry follow-up.
+- Online admission forms.
+- Offline admission forms.
+- Document upload.
+- Admission approval.
+- Admission rejection.
+- Registration fees.
+- Student enrollment.
+- Previous school information.
+- Admission reports.
+- Waiting lists.
+- Admission notifications.
+
+## B. Student Management
+- Student profiles.
+- Admission number.
+- Roll number.
+- Class and section.
+- Student photo.
+- Parent details.
+- Guardian details.
+- Emergency contacts.
+- Address.
+- Documents.
+- Medical and emergency information.
+- Previous academic records.
+- Student transfer.
+- TC generation.
+- Student promotion.
+- Alumni records.
+- Student history.
+
+## C. Parent Management
+- Multiple parents and guardians.
+- Parent login.
+- Multiple children under one account.
+- Attendance monitoring.
+- Fee information.
+- Homework.
+- Results.
+- Notices.
+- Teacher communication.
+- PTM scheduling.
+- Parent feedback.
+
+## D. Class and Academic Management
+- Academic sessions.
+- Classes.
+- Sections.
+- Subjects.
+- Class teachers.
+- Subject teachers.
+- Houses.
+- Departments.
+- Curriculum.
+- Syllabus.
+- Lesson planning.
+- Classwork.
+- Homework.
+- Study materials.
+- Academic calendars.
+- Timetables.
+
+## E. Attendance Management
+- Student attendance.
+- Teacher attendance.
+- Staff attendance.
+- QR-based attendance.
+- Manual attendance.
+- Biometric integration.
+- Late entry.
+- Early exit.
+- Leave applications.
+- Attendance approval.
+- Attendance correction.
+- Monthly attendance.
+- Attendance analytics.
+- Parent notifications.
+
+## F. Timetable Management
+- Class timetable.
+- Teacher timetable.
+- Subject allocation.
+- Period management.
+- Room allocation.
+- Substitution management.
+- Teacher availability.
+- Conflict detection.
+- Timetable PDF export.
+
+## G. Homework and Assignment
+- Create homework.
+- Assign to class or student.
+- Attach PDFs and documents.
+- Submission tracking.
+- Online submission.
+- Teacher feedback.
+- Marks and grading.
+- Late submission alerts.
+
+## H. Examination Management
+- Exam creation.
+- Exam schedule.
+- Subject-wise exams.
+- Question bank.
+- Question paper generation.
+- Online examination.
+- Offline examination.
+- Marks entry.
+- Grade calculation.
+- Rank generation.
+- Merit lists.
+- Result publishing.
+- Report card generation.
+- Exam analytics.
+- Re-evaluation requests.
+
+## I. Report Cards
+- Custom report card templates.
+- Student-wise report cards.
+- Subject-wise grades.
+- Attendance records.
+- Teacher remarks.
+- Principal remarks.
+- Scholastic assessment.
+- Co-scholastic assessment.
+- Holistic progress cards.
+- PDF generation.
+- Bulk report generation.
+
+## J. Library Management
+- Book catalog.
+- ISBN.
+- Book categories.
+- Book issue.
+- Book return.
+- Renewal.
+- Due dates.
+- Fine management.
+- Student borrowing history.
+- Librarian permissions.
+- Library reports.
+
+## K. Student Discipline and Wellbeing
+- Behavior records.
+- Positive achievements.
+- Disciplinary incidents.
+- Counselor notes with restricted access.
+- Student support records.
+- Wellbeing observations.
+- Parent communication.
+- Follow-up tracking.
+
+## L. Certificates and Documents
+- ID cards.
+- Bonafide certificates.
+- Transfer certificates.
+- Character certificates.
+- Fee receipts.
+- Study certificates.
+- Admission letters.
+- Custom certificates.
+- Bulk PDF generation.
+
+---
+
+# 7. COLLEGE MANAGEMENT MODULES
+
+When institution type is College, provide a dedicated College ERP dashboard.
+
+### A. Admission
+- College enquiries.
+- Applications.
+- Entrance examination.
+- Merit lists.
+- Admission approvals.
+- Course enrollment.
+- Document verification.
+- Admission fee collection.
+
+### B. Academic Management
+- Faculties.
+- Departments.
+- Courses.
+- Programs.
+- Degree management.
+- Semester management.
+- Subjects.
+- Credits.
+- Curriculum.
+- Academic calendar.
+- Faculty allocation.
+- Timetables.
+
+### C. Student Management
+- Student profiles.
+- Enrollment.
+- Roll numbers.
+- Semester registration.
+- Academic history.
+- Student documents.
+- Scholarship records.
+- Student status.
+- Transfer and migration records.
+
+### D. Examination Management
+- Internal examinations.
+- Semester examinations.
+- Practical examinations.
+- Assignment evaluation.
+- Marks entry.
+- Grade points.
+- CGPA and SGPA calculations.
+- Credit management.
+- Result publication.
+- Backlog records.
+- Revaluation.
+- Transcripts.
+
+Make grading and credit rules configurable by institution and university.
+
+### E. College Operations
+- Faculty management.
+- Library.
+- Hostel.
+- Transport.
+- Placement and internships.
+- Alumni.
+- Research projects.
+- Laboratory management.
+- Scholarships.
+- Student clubs.
+- Events.
+- Certificates.
+
+### F. Accreditation and Compliance
+- Academic records.
+- Institutional reports.
+- Faculty records.
+- Student progression.
+- Placement statistics.
+- Audit documents.
+- Compliance checklists.
+- NAAC / NBA-related configurable data collection.
+- Exportable reports.
+
+Do not claim official accreditation or automatic regulatory compliance.
+
+---
+
+# 8. COACHING CENTER MANAGEMENT MODULES
+
+When institution type is Coaching Center, show a separate Coaching ERP.
+
+### A. Enquiry and CRM
+- Student enquiries.
+- Walk-in enquiries.
+- Online enquiries.
+- Lead follow-ups.
+- Demo class bookings.
+- Counselling.
+- Admission conversion.
+- Lead source tracking.
+- Sales reports.
+
+### B. Course Management
+- Course creation.
+- Course duration.
+- Subject allocation.
+- Course pricing.
+- Study material.
+- Course batches.
+- Faculty allocation.
+
+### C. Batch Management
+- Batch creation.
+- Batch timing.
+- Batch capacity.
+- Student allocation.
+- Batch attendance.
+- Batch transfers.
+- Batch-wise results.
+
+### D. Test Series
+- Online tests.
+- Offline tests.
+- Mock tests.
+- Question banks.
+- MCQ tests.
+- Descriptive tests.
+- Automatic evaluation.
+- Manual evaluation.
+- Rank lists.
+- Performance analytics.
+- Student progress.
+
+### E. Coaching Finance
+- Admission fees.
+- Course fees.
+- Installments.
+- Batch fees.
+- Test series fees.
+- Discounts.
+- Refunds.
+- Pending dues.
+- Receipts.
+
+### F. Learning Resources
+- Notes.
+- PDFs.
+- Videos.
+- Practice questions.
+- Assignments.
+- Recorded lectures.
+- Student learning history.
+
+---
+
+# 9. COMPLETE FEES MANAGEMENT
+
+Build a complete institution fee management system.
+
+### Fee configuration
+- Class-wise fee structures.
+- Course-wise fee structures.
+- Semester-wise fees.
+- Batch-wise fees.
+- Admission fees.
+- Tuition fees.
+- Examination fees.
+- Transport fees.
+- Hostel fees.
+- Activity fees.
+- Other custom fees.
+
+### Fee collection
+- Full payment.
+- Installment payment.
+- Partial payment.
+- Advance payment.
+- Cash.
+- UPI.
+- Bank transfer.
+- Online gateway.
+- Cheque.
+- Receipt generation.
+- Payment history.
+
+### Fee automation
+- Due date reminders.
+- Late fee configuration.
+- Automatic dues calculation.
+- Defaulter lists.
+- Parent notifications.
+- Fee collection reports.
+- Refund management.
+- Scholarship and concession.
+- Fee reconciliation.
+
+Every payment must have a unique transaction reference.
+
+Prevent duplicate payments and duplicate receipts.
+
+---
+
+# 10. FULL POS BILLING SYSTEM
+
+This is a mandatory core feature.
+
+IONEFlow must include a complete POS counter billing system inside the Education ERP.
+
+Billing configuration confirmed:
+
+**Billing = Full POS Counter Billing.**
+
+The system must support billing for:
+- School fees.
+- Products.
+- Services.
+- Store sales.
+- Other institution charges.
+
+### A. POS Dashboard
+- New Bill.
+- Quick Sale.
+- Student Search.
+- Parent Search.
+- Product Search.
+- Service Search.
+- Barcode Scan.
+- SKU Search.
+- Cart.
+- Discount.
+- Tax.
+- Payment.
+- Print Invoice.
+- Reprint Invoice.
+- Refund.
+- Cancel Bill.
+
+### B. Product Billing
+Examples:
+- Books.
+- Notebooks.
+- Uniforms.
+- Shoes.
+- Bags.
+- Stationery.
+- ID cards.
+- Lab materials.
+- Sports items.
+- School accessories.
+- Custom products.
+
+### C. Service Billing
+Examples:
+- Transport charges.
+- Hostel charges.
+- Canteen charges.
+- Laboratory charges.
+- Activity charges.
+- Examination charges.
+- Admission charges.
+- Event charges.
+- Custom services.
+
+### D. POS Payment Modes
+- Cash.
+- UPI.
+- Debit / Credit Card.
+- Bank Transfer.
+- Cheque.
+- Online Gateway.
+- Split Payment.
+- Partial Payment.
+- Credit / Outstanding where authorized.
+
+### E. POS Features
+- Fast billing interface.
+- Keyboard shortcuts.
+- Barcode scanner support.
+- SKU support.
+- Multiple items in one bill.
+- Student-linked bills.
+- Non-student customer billing.
+- Parent-linked billing.
+- Discount approval.
+- Tax configuration.
+- Multiple payment modes.
+- Refund management.
+- Cancelled bill history.
+- Daily sales summary.
+- Cash counter opening and closing.
+- Cash reconciliation.
+- Counter-wise sales.
+- Cashier-wise reports.
+- Printable invoice.
+- Thermal printer support.
+- A4 invoice support.
+
+### F. POS Bill Status
+- Draft.
+- Unpaid.
+- Partially Paid.
+- Paid.
+- Refunded.
+- Cancelled.
+
+All bill changes must be recorded in an audit trail.
+
+---
+
+# 11. OFFLINE SCHOOL STORE MANAGEMENT
+
+Confirmed decision:
+
+**School Store = Offline Physical Counter Only.**
+
+Do not build online parent product ordering as a default store feature.
+
+Build an offline school store management system integrated with POS.
+
+### Store features
+- Product catalog.
+- Categories.
+- SKU.
+- Barcode.
+- Purchase price.
+- Selling price.
+- Discount.
+- Tax settings.
+- Stock quantity.
+- Low-stock alerts.
+- Stock adjustment.
+- Product returns.
+- Damaged items.
+- Lost items.
+- Stock valuation.
+- Store-wise inventory.
+
+### Purchase Management
+- Supplier records.
+- Supplier contact information.
+- Purchase orders.
+- Purchase invoices.
+- Purchase returns.
+- Goods received.
+- Purchase payments.
+- Supplier outstanding.
+- Purchase reports.
+
+### Stock Management
+- Stock in.
+- Stock out.
+- Stock transfer.
+- Stock adjustment.
+- Physical stock verification.
+- Batch tracking where needed.
+- Stock history.
+- Reorder alerts.
+- Expiry tracking where applicable.
+
+### Store reports
+- Daily sales.
+- Monthly sales.
+- Product-wise sales.
+- Stock report.
+- Purchase report.
+- Supplier outstanding.
+- Low-stock report.
+- Profit margin reports.
+
+---
+
+# 12. ADVANCED ACCOUNTING SYSTEM
+
+Confirmed decision:
+
+**Accounting = Advanced Accounting.**
+
+Build a real double-entry accounting system.
+
+Do not implement accounting as only an income/expense list.
+
+### A. Chart of Accounts
+- Assets.
+- Liabilities.
+- Equity / Capital.
+- Income.
+- Expenses.
+- Current assets.
+- Fixed assets.
+- Bank accounts.
+- Cash accounts.
+- Payables.
+- Receivables.
+
+Allow configurable account groups and ledgers.
+
+### B. Accounting Modules
+- General Ledger.
+- Journal Entries.
+- Payment Vouchers.
+- Receipt Vouchers.
+- Contra Vouchers.
+- Purchase Vouchers.
+- Sales Vouchers.
+- Credit Notes.
+- Debit Notes.
+- Cashbook.
+- Bankbook.
+- Accounts Receivable.
+- Accounts Payable.
+- Supplier Ledger.
+- Customer Ledger.
+- Student Ledger.
+- Fee Ledger.
+- Bank Reconciliation.
+- Expense Management.
+- Income Management.
+- Fixed Asset Register.
+- Depreciation.
+- Financial Year Management.
+
+### C. Financial Reports
+- Trial Balance.
+- Profit and Loss Account.
+- Balance Sheet.
+- Cash Flow Statement.
+- General Ledger.
+- Daybook.
+- Cashbook.
+- Bankbook.
+- Outstanding Receivables.
+- Outstanding Payables.
+- Income and Expense.
+- Sales Register.
+- Purchase Register.
+- GST Reports.
+- Financial Year Comparison.
+
+### D. GST and Tax
+- GSTIN settings.
+- Tax-inclusive and tax-exclusive pricing.
+- Configurable GST rates.
+- CGST / SGST / IGST handling.
+- HSN / SAC.
+- Tax invoices.
+- Credit notes.
+- Debit notes.
+- GST reports.
+- Taxable and non-taxable items.
+
+Tax treatment must be configurable and appropriate to the institution's legal status and transaction type. Do not assume every school fee is GST-taxable.
+
+### E. Accounting Automation
+Automatically generate accounting entries for authorized transactions:
+
+- POS sales.
+- Product sales.
+- Service sales.
+- Fee collections.
+- Purchase invoices.
+- Supplier payments.
+- Expenses.
+- Refunds.
+- Bank transactions.
+
+Each automated posting must be traceable to its source transaction.
+
+Prevent duplicate journal postings.
+
+Support correction through proper reversal entries instead of silently deleting posted accounting records.
+
+### F. Financial Controls
+- Accounting periods.
+- Financial year closing.
+- Journal approval.
+- Voucher numbering.
+- Restricted accounting permissions.
+- Audit trail.
+- Locked financial periods.
+- Export to Excel and PDF.
+
+---
+
+# 13. INVENTORY AND ASSET MANAGEMENT
+
+- Consumable inventory.
+- Fixed assets.
+- Furniture.
+- Computers.
+- Laboratory equipment.
+- Sports equipment.
+- Stationery.
+- Library assets.
+- Purchase and allocation.
+- Asset tagging.
+- Barcode support.
+- Asset issue and return.
+- Maintenance records.
+- Asset depreciation.
+- Department-wise asset allocation.
+- Inventory reports.
+
+---
+
+# 14. TRANSPORT MANAGEMENT
+
+- Bus registration.
+- Vehicle documents.
+- Driver records.
+- Conductor records.
+- Route creation.
+- Stops.
+- Student allocation.
+- Transport fee configuration.
+- Bus attendance.
+- Pickup and drop records.
+- Vehicle maintenance.
+- Fuel records.
+- GPS integration.
+- Parent transport alerts.
+- Route reports.
+
+GPS and live tracking must be enabled only when an actual supported GPS provider or device is configured.
+
+---
+
+# 15. HOSTEL MANAGEMENT
+
+- Hostel buildings.
+- Rooms.
+- Beds.
+- Student allocation.
+- Room availability.
+- Hostel fees.
+- Mess management.
+- Visitor records.
+- Hostel attendance.
+- Leave applications.
+- Complaints.
+- Hostel expenses.
+- Hostel reports.
+
+---
+
+# 16. HR AND PAYROLL
+
+- Staff profiles.
+- Teacher profiles.
+- Employee ID.
+- Departments.
+- Designations.
+- Recruitment.
+- Joining and exit records.
+- Attendance.
+- Shift management.
+- Leave management.
+- Salary structures.
+- Payroll processing.
+- Salary deductions.
+- Allowances.
+- Salary slips.
+- Payroll reports.
+- Staff performance.
+- Employee documents.
+
+Payroll calculations must be configurable according to institution policy and applicable law.
+
+---
+
+# 17. PARENT AND STUDENT PORTALS
+
+Create separate, responsive portals.
+
+### Parent Portal
+- Multiple children.
+- Student profiles.
+- Attendance.
+- Homework.
+- Timetable.
+- Exam schedule.
+- Results.
+- Report cards.
+- Fee dues.
+- Payment history.
+- Receipts.
+- Notices.
+- PTM bookings.
+- Teacher communication.
+- Transport information.
+- Leave requests.
+- Certificates and documents.
+
+### Student Portal
+- Profile.
+- Timetable.
+- Attendance.
+- Homework.
+- Assignments.
+- Study materials.
+- Online classes.
+- Exams.
+- Results.
+- Report cards.
+- Library.
+- Notices.
+- Certificates.
+- Academic progress.
+
+Do not expose another student's data.
+
+---
+
+# 18. TEACHER AND STAFF AUTHENTICATION
+
+Teachers must not require individual Gmail accounts.
+
+Implement teacher authentication using:
+
+- Institution-issued Teacher ID.
+- Personal 4-digit or 6-digit PIN.
+- Secure backend authentication.
+- PIN hashing.
+- Rate limiting.
+- Temporary lockout after repeated failed attempts.
+- Admin PIN reset.
+- Device/session management.
+
+Teachers must have access only to assigned classes, subjects and authorized modules.
+
+For other users, support secure email/password authentication and optional OTP or Google login where configured.
+
+---
+
+# 19. COMMUNICATION CENTER
+
+Build a centralized communication system.
+
+### Communication channels
+- In-app notifications.
+- Email.
+- SMS integration.
+- WhatsApp integration.
+- Push notifications.
+
+### Communication features
+- Notices.
+- Circulars.
+- Announcements.
+- Parent-teacher messaging.
+- Class-wise messages.
+- Student-specific alerts.
+- Fee reminders.
+- Attendance alerts.
+- Exam reminders.
+- Event reminders.
+- Emergency announcements.
+
+### Message automation
+- Student absent notification.
+- Fee due reminder.
+- Fee paid confirmation.
+- Homework reminder.
+- Exam reminder.
+- Result published notification.
+- Transport notification.
+
+Support templates in Hindi and English.
+
+Respect consent and provider policies for external messaging.
+
+---
+
+# 20. PDF DESIGN STUDIO
+
+Create an advanced PDF Design Studio.
+
+The institution should be able to customize document templates without coding.
+
+### Supported documents
+- Fee receipts.
+- Tax invoices.
+- POS invoices.
+- Purchase invoices.
+- Payment receipts.
+- Admission forms.
+- ID cards.
+- Report cards.
+- Mark sheets.
+- Admit cards.
+- Transfer certificates.
+- Bonafide certificates.
+- Character certificates.
+- Attendance reports.
+- Salary slips.
+- Student profile reports.
+- Custom certificates.
+
+### PDF editor features
+- Drag-and-drop elements.
+- Logo upload.
+- Institution name.
+- Address.
+- Custom fields.
+- Tables.
+- Signatures.
+- Stamp.
+- Header and footer.
+- Page size.
+- Margins.
+- Fonts.
+- Colors.
+- Hindi and English rendering.
+- Preview.
+- Save templates.
+- Duplicate templates.
+- Bulk generation.
+
+Use secure PDF generation and maintain document history where appropriate.
+
+---
+
+# 21. TEN ADVANCED EDUCATION MODULES
+
+Implement these ten advanced modules.
+
+### 1. AI Academic Assistant
+- Teacher AI assistant.
+- Student learning assistant.
+- Lesson suggestions.
+- Question generation.
+- Academic explanations.
+- Hindi and English support.
+
+### 2. Curriculum and Lesson Planning
+- Curriculum management.
+- Lesson planning.
+- Learning objectives.
+- Syllabus progress.
+- Topic completion.
+- Academic calendar integration.
+
+### 3. Assessment and Gradebook
+- Custom rubrics.
+- Marks management.
+- Grade calculations.
+- Formative assessment.
+- Summative assessment.
+- Competency-based assessment.
+
+### 4. Student Portfolios
+- Student achievements.
+- Projects.
+- Activities.
+- Skills.
+- Certificates.
+- Learning history.
+
+### 5. Progress Reports
+- Academic progress.
+- Attendance progress.
+- Skill development.
+- Teacher remarks.
+- Parent reports.
+- Longitudinal progress.
+
+### 6. Communications Hub
+- Unified messaging.
+- Parent communication.
+- Teacher announcements.
+- Notification automation.
+- Communication history.
+
+### 7. Behavior and Wellbeing
+- Positive behavior.
+- Student support.
+- Counseling records with restricted access.
+- Behavior observations.
+- Follow-up tracking.
+
+### 8. Class Operations
+- Daily class tasks.
+- Classroom resources.
+- Teacher planning.
+- Class activities.
+- Substitution management.
+
+### 9. Analytics and Insights
+- Student performance.
+- Attendance trends.
+- Fee collection.
+- Academic progress.
+- Staff performance.
+- Institution comparison.
+
+### 10. Accreditation and Compliance
+- Documentation.
+- Academic reports.
+- Staff records.
+- Institutional data.
+- Audit preparation.
+- Configurable compliance checklists.
+
+---
+
+# 22. AI AUTOMATION CENTER
+
+Build an AI-powered automation system.
+
+### AI features
+- AI timetable suggestions.
+- AI question paper generation.
+- AI homework generation.
+- AI lesson plans.
+- AI report card remarks.
+- AI student performance analysis.
+- AI attendance trend analysis.
+- AI fee follow-up suggestions.
+- AI admission enquiry assistance.
+- AI institution assistant.
+- AI document extraction.
+- AI report summaries.
+- AI Hindi-English translation.
+
+### AI safety
+- Use real configured AI providers.
+- Keep API keys on the server.
+- Respect subscription AI usage limits.
+- Record AI usage.
+- Do not invent student records.
+- Require teacher approval for consequential academic decisions.
+- Never let AI autonomously change marks, attendance, fees or disciplinary records without authorized human approval.
+
+Provide AI provider configuration in the Super Admin settings.
+
+---
+
+# 23. OFFLINE + ONLINE HYBRID SYSTEM
+
+Offline support is a major requirement.
+
+Implement a local-first architecture for supported modules.
+
+### Offline features
+- Student data access for authorized users.
+- Attendance entry.
+- Timetable viewing.
+- Basic fee records.
+- POS billing.
+- Store stock operations where configured.
+- Draft transactions.
+- Document access where safely cached.
+
+### Synchronization
+- Automatic sync when internet returns.
+- Sync queue.
+- Sync status.
+- Conflict detection.
+- Conflict resolution.
+- Retry failed operations.
+- Duplicate transaction protection.
+- Last sync timestamp.
+
+### Important financial rule
+Offline POS transactions must use unique transaction IDs and safe local sequencing.
+
+Do not silently overwrite financial records during sync.
+
+If conflicting stock or payment changes occur, flag them for authorized resolution.
+
+Provide clear states:
+- Synced.
+- Pending Sync.
+- Sync Failed.
+- Conflict Requires Review.
+
+Protect local cached data and provide secure logout/cache clearing.
+
+---
+
+# 24. ANDROID + WINDOWS + WEB APPLICATIONS
+
+Build a unified platform experience.
+
+### Web
+- Full responsive ERP.
+- Admin dashboards.
+- Parent portal.
+- Student portal.
+- Teacher portal.
+- POS billing.
+- Reports.
+
+### Android
+- Teacher application.
+- Parent application.
+- Student application.
+- Admin access.
+- Notifications.
+- Attendance.
+- Homework.
+- Fees.
+- Results.
+- Communication.
+
+### Windows Desktop
+- Desktop ERP.
+- Fast POS.
+- Keyboard shortcuts.
+- Thermal printer support.
+- Barcode scanner.
+- Offline operations.
+- Local backup.
+- Cloud sync.
+- Update mechanism.
+
+Use a shared backend and consistent authorization across platforms.
+
+Do not claim hardware integrations work until tested on supported devices.
+
+---
+
+# 25. SUBSCRIPTION AND SAAS ENGINE
+
+Build a dynamic subscription engine controlled by Super Admin.
+
+### Plan durations
+- Monthly.
+- Quarterly.
+- Half-yearly.
+- Yearly.
+- Two-year.
+- Lifetime.
+- Custom duration.
+
+### Configurable entitlements
+- Student limits.
+- Teacher limits.
+- Staff limits.
+- Branch limits.
+- Storage.
+- AI usage.
+- PDF generation.
+- Messaging limits.
+- Module access.
+- POS access.
+- Accounting access.
+- Device limits.
+- Support level.
+
+### Subscription features
+- Free trial.
+- Plan upgrade.
+- Plan downgrade.
+- Renewal.
+- Expiry.
+- Grace period.
+- Cancellation.
+- Suspension.
+- Add-ons.
+- Coupons.
+- Custom enterprise plans.
+
+### Subscription statuses
+- Trial.
+- Active.
+- Pending Payment.
+- Pending Verification.
+- Expired.
+- Suspended.
+- Cancelled.
+- Grace Period.
+- Payment Failed.
+
+Prices and entitlements must be editable by Super Admin.
+
+Do not hardcode sample prices as final prices.
+
+---
+
+# 26. PAYMENT AND MANUAL VERIFICATION
+
+Support:
+- UPI.
+- Razorpay.
+- Online payment gateway.
+- Bank transfer.
+- Manual payment.
+- Future payment providers.
+
+### Manual payment workflow
+1. Institution selects a plan.
+2. System generates an order reference.
+3. Institution views UPI/bank details.
+4. Institution submits UTR/reference number.
+5. Institution uploads payment proof.
+6. Payment becomes Pending Verification.
+7. Super Admin reviews payment.
+8. Admin sees exact institution, customer, selected plan, amount, duration, UTR and proof.
+9. Admin approves or rejects with a reason.
+10. Backend activates the subscription only after approval.
+
+### Security
+- Verify payment webhooks.
+- Validate signatures.
+- Prevent duplicate transactions.
+- Maintain audit logs.
+- Never activate subscriptions from frontend-only payment status.
+- Store sensitive payment evidence privately.
+
+---
+
+# 27. SUPPORT CENTER
+
+Official IONEFlow support:
+
+**Phone / WhatsApp:** 7357204736  
+**Email:** ionesupport.team@gmail.com
+
+### Ticket categories
+- Account and Login.
+- Institution Setup.
+- Subscription.
+- Payment / UTR.
+- Billing and POS.
+- Accounting.
+- Attendance.
+- Examination.
+- PDF.
+- Data Sync.
+- Offline Mode.
+- Installation.
+- Technical Issue.
+- Bug Report.
+- Feature Request.
+- Other.
+
+### Ticket statuses
+- Open.
+- In Progress.
+- Waiting for Customer.
+- Escalated.
+- Resolved.
+- Closed.
+
+### Ticket functionality
+- Ticket ID.
+- Priority.
+- Customer details.
+- Institution.
+- Product module.
+- Description.
+- Attachments.
+- Screenshots.
+- Video uploads.
+- Conversation history.
+- Internal support notes.
+- Assignment.
+- Escalation.
+- Resolution details.
+- Customer rating.
+
+Create a searchable Help Center and documentation system.
+
+---
+
+# 28. REPORTS AND ANALYTICS
+
+Build reports for all modules.
+
+### Academic reports
+- Student strength.
+- Attendance.
+- Performance.
+- Examination results.
+- Subject-wise performance.
+- Class-wise results.
+- Promotion reports.
+
+### Financial reports
+- Fee collection.
+- Outstanding fees.
+- POS sales.
+- Product sales.
+- Service billing.
+- Purchases.
+- Expenses.
+- Income.
+- Cashbook.
+- Bankbook.
+- GST.
+- Profit and Loss.
+- Balance Sheet.
+
+### Operational reports
+- Staff attendance.
+- Payroll.
+- Transport.
+- Inventory.
+- Library.
+- Hostel.
+- Admissions.
+- Enquiries.
+
+### Export formats
+- PDF.
+- Excel.
+- CSV.
+
+All analytics must use actual database data.
+
+---
+
+# 29. NOTIFICATION CENTER
+
+Create centralized notification management.
+
+Events:
+- New admission.
+- Admission approved.
+- Student absent.
+- Fee due.
+- Fee paid.
+- Payment failed.
+- Exam scheduled.
+- Result published.
+- Homework assigned.
+- Support ticket updated.
+- Subscription expiring.
+- System maintenance.
+- Data sync failure.
+
+Support:
+- In-app.
+- Email.
+- Push.
+- SMS.
+- WhatsApp where configured.
+
+Allow notification preferences by role and institution.
+
+---
+
+# 30. INSTITUTION SETTINGS
+
+Each institution must control its own settings.
+
+### General settings
+- Institution name.
+- Legal name.
+- Logo.
+- Address.
+- Phone.
+- Email.
+- Website.
+- GST details.
+- UPI.
+- Bank details.
+
+### Academic settings
+- Academic session.
+- Classes.
+- Courses.
+- Subjects.
+- Grading.
+- Exam rules.
+- Timetable settings.
+- Attendance rules.
+
+### Financial settings
+- Currency.
+- Fee categories.
+- Invoice numbering.
+- Tax settings.
+- Payment modes.
+- Accounting periods.
+- Financial year.
+
+### Branding settings
+- Logo.
+- Colors.
+- PDF templates.
+- Signatures.
+- Stamp.
+- Document headers.
+- Report formats.
+
+### Administration
+- User permissions.
+- Branches.
+- Notification preferences.
+- Data export.
+- Backup.
+- Security settings.
+
+---
+
+# 31. DATABASE ARCHITECTURE
+
+Use a scalable relational database architecture.
+
+Preferred stack:
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Supabase/PostgreSQL or equivalent reliable database.
+- Secure backend APIs.
+- Firebase Cloud Messaging or equivalent push service.
+- Secure object storage.
+- Android application architecture.
+- Electron or equivalent Windows desktop architecture.
+
+Adapt the implementation to the chosen builder's supported environment without compromising security.
+
+### Core database tables
+
+Platform:
+- users
+- user_profiles
+- roles
+- permissions
+- role_permissions
+- institutions
+- institution_settings
+- institution_branches
+- institution_members
+- subscriptions
+- subscription_plans
+- subscription_entitlements
+- payments
+- payment_proofs
+- orders
+- invoices
+- support_tickets
+- ticket_messages
+- notifications
+- audit_logs
+
+Academics:
+- academic_sessions
+- classes
+- sections
+- courses
+- departments
+- subjects
+- students
+- parents
+- guardians
+- student_enrollments
+- teachers
+- staff
+- attendance
+- leave_requests
+- timetables
+- homework
+- assignments
+- exams
+- exam_subjects
+- marks
+- grades
+- report_cards
+
+Finance:
+- fee_categories
+- fee_structures
+- fee_assignments
+- fee_installments
+- fee_transactions
+- fee_receipts
+- refunds
+
+POS and Store:
+- products
+- product_categories
+- product_barcodes
+- services
+- suppliers
+- purchases
+- purchase_items
+- inventory
+- stock_movements
+- pos_counters
+- pos_sessions
+- sales
+- sale_items
+- sale_payments
+- sales_returns
+
+Accounting:
+- chart_of_accounts
+- ledgers
+- journal_entries
+- journal_entry_lines
+- vouchers
+- accounting_periods
+- bank_accounts
+- bank_transactions
+- reconciliations
+- fixed_assets
+- depreciation_entries
+
+Operations:
+- buses
+- routes
+- stops
+- transport_assignments
+- hostels
+- hostel_rooms
+- library_books
+- book_issues
+- employees
+- payroll
+- salary_slips
+- documents
+- pdf_templates
+
+Add appropriate foreign keys, indexes, constraints and database transactions.
+
+All tenant-owned records must include institution_id or an equivalent secure tenant reference.
+
+Use database policies to enforce institution isolation.
+
+---
+
+# 32. SECURITY REQUIREMENTS
+
+Implement:
+- Secure authentication.
+- Backend role authorization.
+- Tenant isolation.
+- Row-level security.
+- Input validation.
+- Secure file uploads.
+- Rate limiting.
+- Audit logging.
+- Session management.
+- Password hashing.
+- Teacher PIN hashing.
+- Secure secrets management.
+- Backup encryption where supported.
+- Data retention policies.
+- Access logging.
+- Recovery procedures.
+
+Never:
+- Put secret API keys in frontend code.
+- Trust frontend role metadata.
+- Trust frontend payment status.
+- Allow cross-institution data access.
+- Expose private documents publicly.
+- Delete posted accounting records without proper correction procedures.
+
+Use secure database migrations.
+
+---
+
+# 33. BACKUP AND RESTORE
+
+Provide:
+- Automatic backup schedule.
+- Manual backup.
+- Institution-level backup.
+- Database backup.
+- File backup.
+- Backup history.
+- Restore process.
+- Backup status.
+- Failure notifications.
+
+Test restoration procedures, not only backup creation.
+
+Provide export options for authorized institution owners.
+
+---
+
+# 34. TESTING AND QUALITY ASSURANCE
+
+Test all critical workflows.
+
+### Authentication
+- Registration.
+- Login.
+- Password reset.
+- Teacher ID and PIN.
+- Parent access.
+- Student access.
+- Role permissions.
+
+### Academics
+- Student enrollment.
+- Attendance.
+- Timetable.
+- Homework.
+- Examination.
+- Marks.
+- Report cards.
+
+### Billing
+- POS sales.
+- Fee collection.
+- Product billing.
+- Service billing.
+- Barcode.
+- Split payment.
+- Partial payment.
+- Refund.
+- Receipt.
+- Counter closing.
+
+### Accounting
+- Journal posting.
+- Double-entry balancing.
+- Trial Balance.
+- Profit and Loss.
+- Balance Sheet.
+- GST calculations.
+- Bank reconciliation.
+- Financial year closing.
+
+### Offline
+- Offline attendance.
+- Offline POS.
+- Sync queue.
+- Duplicate prevention.
+- Conflict resolution.
+- Data recovery.
+
+### Security
+- Tenant isolation.
+- Role authorization.
+- Payment security.
+- Private file access.
+- Super Admin authorization.
+- Audit trail.
+
+Test on desktop, mobile and supported Windows devices.
+
+---
+
+# 35. DEVELOPMENT PHASES
+
+Build progressively.
+
+### Phase 1 — Core Foundation
+- Design system.
+- Database.
+- Multi-tenant architecture.
+- Authentication.
+- Roles and permissions.
+- Institution registration.
+- School / College / Coaching selection.
+
+### Phase 2 — Education Core
+- Admissions.
+- Students.
+- Parents.
+- Teachers.
+- Classes.
+- Courses.
+- Attendance.
+- Timetable.
+- Homework.
+
+### Phase 3 — Academic Management
+- Exams.
+- Marks.
+- Results.
+- Report cards.
+- Library.
+- Documents.
+- Certificates.
+
+### Phase 4 — Fees and POS
+- Fee management.
+- POS billing.
+- Products.
+- Services.
+- Offline school store.
+- Inventory.
+- Purchases.
+- Supplier management.
+
+### Phase 5 — Advanced Accounting
+- Chart of Accounts.
+- Ledgers.
+- Double-entry accounting.
+- Vouchers.
+- Cashbook.
+- Bankbook.
+- GST.
+- Trial Balance.
+- P&L.
+- Balance Sheet.
+
+### Phase 6 — Institution Operations
+- Transport.
+- Hostel.
+- HR.
+- Payroll.
+- Communication.
+- Parent portal.
+- Student portal.
+
+### Phase 7 — Advanced AI
+- AI Academic Assistant.
+- Lesson Planning.
+- Assessment.
+- Student Portfolios.
+- Progress Reports.
+- Communications Hub.
+- Behavior and Wellbeing.
+- Class Operations.
+- Analytics.
+- Accreditation.
+
+### Phase 8 — Offline and Applications
+- Offline-first features.
+- Sync engine.
+- Android.
+- Windows.
+- Printing.
+- Barcode scanner.
+
+### Phase 9 — SaaS Platform
+- Subscription engine.
+- Plan builder.
+- Payments.
+- Manual verification.
+- Super Admin.
+- Support center.
+- Usage limits.
+
+### Phase 10 — Testing and Launch
+- Security testing.
+- Performance testing.
+- Backup testing.
+- Production deployment.
+- Documentation.
+- Final acceptance testing.
+
+---
+
+# 36. DEVELOPMENT RULES
+
+These requirements are mandatory:
+
+1. Build a real working ERP, not a static UI.
+2. Never create fake buttons.
+3. Every visible action must work or be clearly marked Coming Soon.
+4. Use real database operations.
+5. Keep School, College and Coaching workflows separate where required.
+6. Reuse shared modules where appropriate.
+7. Never mix institution data.
+8. Do not hardcode subscription prices.
+9. Do not fake payment success.
+10. Do not fake AI functionality.
+11. Do not claim integrations work before testing.
+12. Preserve existing data during updates.
+13. Use migrations for database changes.
+14. Use audit logs for financial operations.
+15. Protect all financial transactions.
+16. Test every critical module.
+17. Do not remove working features when adding new modules.
+18. Keep the UI consistent across all platforms.
+19. Implement modules in manageable phases.
+20. Clearly identify external dependencies.
+
+### Project status reporting
+
+After every phase, provide:
+
+- COMPLETE — Implemented and tested.
+- PARTIAL — Implemented but not fully tested.
+- PENDING — Not implemented.
+- BLOCKED — Requires external API, account, hardware, approval or configuration.
+
+Also provide:
+- Files created.
+- Database tables created.
+- APIs implemented.
+- Integrations configured.
+- Tests passed.
+- Known issues.
+- Next development steps.
+
+Never claim production readiness before successful testing.
+
+---
+
+# 37. FINAL ACCEPTANCE CRITERIA
+
+IONEFlow is complete only when:
+
+- School ERP works.
+- College ERP works.
+- Coaching Center ERP works.
+- Multi-tenant isolation works.
+- User permissions work.
+- Student management works.
+- Parent portal works.
+- Teacher portal works.
+- Attendance works.
+- Exams and results work.
+- Fee management works.
+- Full POS billing works.
+- Offline physical school store works.
+- Inventory works.
+- Purchase management works.
+- Advanced double-entry accounting works.
+- GST configuration works.
+- Trial Balance works.
+- Profit and Loss works.
+- Balance Sheet works.
+- Transport works.
+- Hostel works.
+- HR and Payroll work.
+- PDF Design Studio works.
+- AI features work with real integrations.
+- Offline sync works for supported modules.
+- Android and Windows builds are tested.
+- Super Admin works securely.
+- Subscriptions work.
+- Payment verification works.
+- Support center works.
+- Backup and restore are tested.
+- Security tests pass.
+
+# 38. FINAL INSTRUCTION
+
+Start by inspecting the available development environment.
+
+Create a professional architecture and database schema first.
+
+Then implement Phase 1 and test it.
+
+Do not attempt to build every module as disconnected pages. All modules must be connected through shared, secure data models and backend workflows.
+
+Build IONEFlow as a long-term, scalable, professional education ERP SaaS product.
+
+Prioritize reliability, data security, accounting accuracy, fast billing, ease of use and offline capability.
+
+The final product must provide a unified education and business operations platform for Schools, Colleges and Coaching Centers.
+
+**FINAL BRAND: IONEFlow**
+
+**FULL FORM: Integrated One Network for Enterprises**
+
+**PRODUCT VISION: One Platform. Complete Education Management. Connected Operations.**

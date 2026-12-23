@@ -1,0 +1,6 @@
+{
+  "name": "ione flow",
+  "description": "Multi-tenant School & College ERP SaaS platform owned and operated by FIXBYTE INDIA with offline hybrid sync, role-based portals, Teacher ID/PIN QR attendance, fees, exams, and manual UPI subscription verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
